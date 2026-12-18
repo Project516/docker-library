@@ -9,7 +9,9 @@ export DEBCONF_NONINTERACTIVE_SEEN=true
 
 # flash-kernel's boot script does not run u-boot's mmcargs, so the kernel
 # command line needs root= here. Set it before the kernel install writes it.
-sed -i 's|^LINUX_KERNEL_CMDLINE_DEFAULTS=.*|LINUX_KERNEL_CMDLINE_DEFAULTS="root=/dev/mmcblk0p2 rw rootwait"|' \
+# No "quiet": boot messages on the LCD show where a boot stops.
+sed -i -e 's|^LINUX_KERNEL_CMDLINE_DEFAULTS=.*|LINUX_KERNEL_CMDLINE_DEFAULTS="root=/dev/mmcblk0p2 rw rootwait"|' \
+    -e 's|^LINUX_KERNEL_CMDLINE=.*|LINUX_KERNEL_CMDLINE=""|' \
     /etc/default/flash-kernel
 
 # The kernel package name carries its version, so match it.

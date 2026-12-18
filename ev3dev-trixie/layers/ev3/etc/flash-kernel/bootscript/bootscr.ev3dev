@@ -1,26 +1,11 @@
-# flash-kernel's bootscr.uboot-generic for the EV3, without an initrd.
+# flash-kernel boot script for the LEGO MINDSTORMS EV3.
 #
-# Bootscript using the new unified bootcmd handling
-# introduced with u-boot v2014.10
+# The ev3dev u-boot loads this from /boot on the ext4 root (mmc 0:2). It
+# loads the kernel and device tree from the same partition and boots without
+# an initrd: the MMC driver and ext4 are built into the kernel.
 #
-# Expects to be called with the following environment variables set:
-#
-#  devtype              e.g. mmc/scsi etc
-#  devnum               The device number of the given type
-#  bootpart             The partition containing the boot files
-#  distro_bootpart      The partition containing the boot files
-#                       (introduced in u-boot mainline 2016.01)
-#  prefix               Prefix within the boot partiion to the boot files
-#  kernel_addr_r        Address to load the kernel to
-#  fdt_addr_r           Address to load the FDT to
-#
-# The uboot must support the @@BOOT_CMD@@ and generic filesystem load commands.
-
-# Workaround lack of baudrate included with console on various iMX
-# systems (e.g. wandboard, cubox-i, hummingboard)
-if test "${console}" = "ttymxc0" && test -n "${baudrate}"; then
-  setenv console "${console},${baudrate}"
-fi
+# uEnv.txt on the FAT partition can set fdtfile to pick another device tree,
+# and console to change the kernel console.
 
 if test -n "${console}"; then
   setenv bootargs "${bootargs} console=${console}"
@@ -29,50 +14,13 @@ fi
 setenv bootargs "@@LINUX_KERNEL_CMDLINE_DEFAULTS@@ ${bootargs} @@LINUX_KERNEL_CMDLINE@@"
 @@UBOOT_ENV_EXTRA@@
 
-if test -z "${fk_kvers}"; then
-   setenv fk_kvers '@@KERNEL_VERSION@@'
-fi
-
-# These two blocks should be the same apart from the use of
-# ${fk_kvers} in the first, the syntax supported by u-boot does not
-# lend itself to removing this duplication.
-
-if test -n "${fdtfile}"; then
-   setenv fdtpath dtbs/${fk_kvers}/${fdtfile}
-else
-   setenv fdtpath dtb-${fk_kvers}
-fi
-
-if test -z "${distro_bootpart}"; then
-  setenv partition ${bootpart}
-else
-  setenv partition ${distro_bootpart}
+if test -z "${fdtfile}"; then
+  setenv fdtfile da850-lego-ev3.dtb
 fi
 
 @@UBOOT_PREBOOT_EXTRA@@
 
-if test -z "${fk_image_locations}"; then
-  setenv fk_image_locations ${prefix}
-fi
-
-for pathprefix in ${fk_image_locations}
-do
-  if test -e ${devtype} ${devnum}:${partition} ${pathprefix}vmlinuz-${fk_kvers}
-  then
-    load ${devtype} ${devnum}:${partition} ${kernel_addr_r} ${pathprefix}vmlinuz-${fk_kvers} \
-    && load ${devtype} ${devnum}:${partition} ${fdt_addr_r} ${pathprefix}${fdtpath} \
-    && echo "Booting Debian ${fk_kvers} from ${devtype} ${devnum}:${partition}..." \
-    && @@BOOT_CMD@@ ${kernel_addr_r} - ${fdt_addr_r}
-  fi
-done
-
-for pathprefix in ${fk_image_locations}
-do
-  if test -e ${devtype} ${devnum}:${partition} ${pathprefix}vmlinuz
-  then
-    load ${devtype} ${devnum}:${partition} ${kernel_addr_r} ${pathprefix}vmlinuz \
-    && load ${devtype} ${devnum}:${partition} ${fdt_addr_r} ${pathprefix}dtb \
-    && echo "Booting Debian from ${devtype} ${devnum}:${partition}..." \
-    && @@BOOT_CMD@@ ${kernel_addr_r} - ${fdt_addr_r}
-  fi
-done
+load mmc 0:2 ${kernel_addr_r} /boot/vmlinuz-@@KERNEL_VERSION@@
+load mmc 0:2 ${fdt_addr_r} /boot/dtbs/@@KERNEL_VERSION@@/${fdtfile}
+echo "Booting Debian @@KERNEL_VERSION@@..."
+bootz ${kernel_addr_r} - ${fdt_addr_r}
