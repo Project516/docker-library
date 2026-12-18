@@ -18,10 +18,13 @@ apt-get install --yes --no-install-recommends -o Dpkg::Options::=--force-confold
     avahi-daemon \
     beep \
     bluez \
+    brickd \
     brickman \
+    brickrun \
     bsdmainutils \
     ca-certificates \
     connman \
+    console-runner \
     console-setup \
     conspy \
     curl \
@@ -29,6 +32,7 @@ apt-get install --yes --no-install-recommends -o Dpkg::Options::=--force-confold
     e2fsprogs \
     espeak-ng \
     ethtool \
+    ev3dev-tools \
     evtest \
     fake-hwclock \
     fbcat \

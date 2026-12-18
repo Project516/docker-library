@@ -13,3 +13,6 @@ for g in sudo adm audio video plugdev users input netdev i2c bluetooth; do
         usermod -a -G "$g" robot
     fi
 done
+
+# automatically start console-runner on boot
+systemctl enable console-runner@tty5.service
