@@ -56,7 +56,6 @@ apt-get install --yes --no-install-recommends -o Dpkg::Options::=--force-confold
     less \
     libnss-mdns \
     libnss-myhostname \
-    libnss-resolve \
     libpam-systemd \
     locales \
     nano \
@@ -64,7 +63,6 @@ apt-get install --yes --no-install-recommends -o Dpkg::Options::=--force-confold
     netbase \
     netcat-openbsd \
     netpbm \
-    ntpsec \
     parted \
     procps \
     psmisc \
