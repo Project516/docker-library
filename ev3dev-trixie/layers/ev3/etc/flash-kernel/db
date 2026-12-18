@@ -2,5 +2,5 @@ Machine: LEGO MINDSTORMS EV3
 Kernel-Flavors: ev3
 Boot-Script-Path: /boot/boot.scr
 DTB-Id: da850-lego-ev3.dtb
-U-Boot-Script-Name: bootscr.uboot-generic
+U-Boot-Script-Name: bootscr.ev3dev
 Required-Packages: u-boot-tools
