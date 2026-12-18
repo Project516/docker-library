@@ -7,6 +7,11 @@ mkdir -p /boot/flash
 export DEBIAN_FRONTEND=noninteractive
 export DEBCONF_NONINTERACTIVE_SEEN=true
 
+# flash-kernel's boot script does not run u-boot's mmcargs, so the kernel
+# command line needs root= here. Set it before the kernel install writes it.
+sed -i 's|^LINUX_KERNEL_CMDLINE_DEFAULTS=.*|LINUX_KERNEL_CMDLINE_DEFAULTS="root=/dev/mmcblk0p2 rw rootwait"|' \
+    /etc/default/flash-kernel
+
 # The kernel package name carries its version, so match it.
 apt-get install --yes --no-install-recommends \
     ev3-config \

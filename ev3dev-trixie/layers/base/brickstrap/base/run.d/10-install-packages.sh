@@ -13,6 +13,8 @@ EOF
 
 apt-get update --yes
 # --force-confold keeps the connman main.conf from this layer.
+# tiny-initramfs stands in for initramfs-tools, whose initrd unpacks to 30 MB
+# (udev's hwdb alone is 13 MB). The kernel needs no modules to mount root.
 apt-get install --yes --no-install-recommends -o Dpkg::Options::=--force-confold \
     alsa-utils \
     avahi-daemon \
@@ -72,6 +74,7 @@ apt-get install --yes --no-install-recommends -o Dpkg::Options::=--force-confold
     ssh \
     sudo \
     systemd-sysv \
+    tiny-initramfs \
     tree \
     usb-modeswitch \
     usbutils \
