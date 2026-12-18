@@ -1,12 +1,8 @@
-# httpredir.debian.org does not work with CI servers like travis, so using
-# a fixed mirror here. This file is replaced when images are created with
-# brickstrap.
+# Used while building the docker image. brickstrap replaces it with
+# brickstrap/_tar-only/etc/apt/sources.list in the SD card image.
 
-deb http://ftp.debian.org/debian trixie main contrib non-free non-free-firmware
-#deb-src http://ftp.debian.org/debian trixie main contrib non-free non-free-firmware
+deb http://deb.debian.org/debian trixie main contrib non-free non-free-firmware
+deb http://deb.debian.org/debian trixie-updates main contrib non-free non-free-firmware
+deb http://deb.debian.org/debian-security trixie-security main contrib non-free non-free-firmware
 
-#deb http://security.debian.org/ trixie/updates main contrib non-free non-free-firmware
-#deb-src http://security.debian.org/ trixie/updates main contrib non-free non-free-firmware
-
-deb http://archive.ev3dev.org/debian trixie main contrib non-free non-free-firmware
-#deb-src http://archive.ev3dev.org/debian trixie main contrib non-free non-free-firmware
+deb [trusted=yes] file:/var/lib/ev3dev-local-repo ./

@@ -12,11 +12,13 @@ EOF
 
 
 apt-get update --yes
-apt-get install --yes --no-install-recommends \
+# --force-confold keeps the connman main.conf from this layer.
+apt-get install --yes --no-install-recommends -o Dpkg::Options::=--force-confold \
     alsa-utils \
     avahi-daemon \
     beep \
     bluez \
+    brickman \
     bsdmainutils \
     ca-certificates \
     connman \
@@ -24,6 +26,7 @@ apt-get install --yes --no-install-recommends \
     conspy \
     curl \
     dosfstools \
+    e2fsprogs \
     espeak-ng \
     ethtool \
     evtest \
