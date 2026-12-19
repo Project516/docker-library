@@ -1,4 +1,6 @@
 #<file system>  <mount point>   <type> <options>                           <dump> <pass>
-/dev/mmcblk0p1  /boot/flash     vfat   defaults,errors=remount-ro,noatime  0      2
+# /boot/flash only holds the bootloader files. Mounting it on first use keeps
+# its fsck and mount off the boot's critical path.
+/dev/mmcblk0p1  /boot/flash     vfat   noauto,x-systemd.automount,errors=remount-ro,noatime  0  0
 /dev/mmcblk0p2  /               ext4   defaults,errors=remount-ro,noatime  0      1
 proc            /proc           proc   defaults                            0      0
