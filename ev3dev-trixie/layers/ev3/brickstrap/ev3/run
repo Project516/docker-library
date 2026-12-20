@@ -14,6 +14,12 @@ sed -i -e 's|^LINUX_KERNEL_CMDLINE_DEFAULTS=.*|LINUX_KERNEL_CMDLINE_DEFAULTS="ro
     -e 's|^LINUX_KERNEL_CMDLINE=.*|LINUX_KERNEL_CMDLINE=""|' \
     /etc/default/flash-kernel
 
+# The base layer saves the packaged flash-kernel db for the image, which has no
+# EV3 entry. Without this layer's db, flash-kernel on the brick fails with
+# "Unsupported platform" and kernel upgrades leave the old boot script.
+mkdir -p /brickstrap/_tar-only/etc/flash-kernel
+cp /etc/flash-kernel/db /brickstrap/_tar-only/etc/flash-kernel/db
+
 # The kernel package name carries its version, so match it.
 apt-get install --yes --no-install-recommends \
     ev3-config \
