@@ -34,6 +34,11 @@ apt-get install --yes --no-install-recommends \
 
 usermod -a -G ev3dev robot
 
+# The udev rule for the USB device controller also starts this service, but
+# udev reaches that device minutes into the boot. The controller driver is
+# built in, so the service can start without waiting for udev.
+systemctl enable ev3-usb@musb-hdrc.1.auto.service
+
 # zram swap as on stretch. Large installs need it on 64 MB.
 printf 'ALGO=lz4\nSIZE=96\n' > /etc/default/zramswap
 
