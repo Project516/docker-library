@@ -1,0 +1,10 @@
+[Unit]
+Description=ev3dev first boot tasks
+After=graphical.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/ev3dev-firstboot
+
+[Install]
+WantedBy=graphical.target

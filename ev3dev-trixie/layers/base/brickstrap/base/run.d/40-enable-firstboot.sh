@@ -2,4 +2,4 @@
 
 set -e
 
-update-rc.d firstboot defaults
+systemctl enable firstboot.service

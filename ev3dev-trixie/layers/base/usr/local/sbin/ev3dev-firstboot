@@ -1,0 +1,14 @@
+#!/bin/sh
+# Grow the root partition and file system to fill the SD card.
+set -e
+
+# In script mode parted can refuse to resize a mounted partition. The fallback
+# answers its question. http://unix.stackexchange.com/a/202872/91467
+parted --script /dev/mmcblk0 unit % resizepart 2 100% || \
+    echo 'unit % resizepart 2 Yes 100%' | parted ---pretend-input-tty /dev/mmcblk0
+partprobe
+resize2fs /dev/mmcblk0p2
+
+# A systemd reload takes over a minute on the EV3 during boot. Services lose
+# their D-Bus connection meanwhile, and logind does not get it back.
+systemctl disable --no-reload firstboot.service
