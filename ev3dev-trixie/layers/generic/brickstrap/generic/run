@@ -5,6 +5,7 @@ set -e
 export DEBIAN_FRONTEND=noninteractive
 export DEBCONF_NONINTERACTIVE_SEEN=true
 
+apt-get update --yes
 apt-get install --yes --no-install-recommends \
     bzip2 \
     espeak-ng-espeak \
@@ -32,3 +33,6 @@ apt-get install --yes --no-install-recommends \
 # flash-kernel is triggered by some of the package installs and results in
 # backup files being created in the boot partition.
 rm -f /boot/flash/*.bak
+
+# The local package repository is only for building.
+rm -rf /var/lib/ev3dev-local-repo /var/lib/apt/lists/*
