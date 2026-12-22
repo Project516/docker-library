@@ -7,6 +7,7 @@ export DEBCONF_NONINTERACTIVE_SEEN=true
 
 apt-get install --yes --no-install-recommends \
     bzip2 \
+    espeak-ng-espeak \
     ev3dev-media \
     fortune \
     fortunes-min \
@@ -27,10 +28,6 @@ apt-get install --yes --no-install-recommends \
     telnet \
     unzip \
     zip
-
-# Mask systemd-rfkill - ConnMan takes care of this instead
-sudo systemctl mask systemd-rfkill.service
-sudo systemctl mask systemd-rfkill.socket
 
 # flash-kernel is triggered by some of the package installs and results in
 # backup files being created in the boot partition.

@@ -14,3 +14,7 @@ systemctl disable networking.service
 # Start sshd on the first connection instead of during boot.
 systemctl disable ssh.service
 systemctl enable ssh.socket
+
+# connman saves and restores the rfkill state. On the EV3 systemd-rfkill also
+# ran into its start timeout during boot.
+systemctl mask systemd-rfkill.service systemd-rfkill.socket
