@@ -5,6 +5,12 @@
 #
 # The terminals must come before this: ev3-uart@.service opens the
 # /dev/tty_ev3-ports:in* links as soon as udev reaches a sensor port.
+#
+# Programs can use motors and ports only when they belong to the ev3dev group.
+# The udev rule starts three processes for each device, so the first command does
+# all of them at once. Sensors come next, and wait for the queue to empty, because
+# the events of a new sensor go to the end of it. No udev rule uses the last four
+# subsystems.
 [Unit]
 Description=Coldplug the devices that the menu does not need
 After=systemd-udev-trigger.service brickman.service
@@ -12,8 +18,11 @@ After=systemd-udev-trigger.service brickman.service
 [Service]
 Type=oneshot
 RemainAfterExit=yes
+ExecStart=-/bin/sh -c 'exec find /sys/devices/platform/ev3-ports/*/lego-port -type f -exec chmod g+u {} + -exec chown :ev3dev {} +'
+ExecStart=-udevadm trigger --type=devices --action=add --subsystem-match=lego --subsystem-match=lego-port --subsystem-match=lego-sensor --subsystem-match=tacho-motor --subsystem-match=dc-motor --subsystem-match=servo-motor --subsystem-match=leds
+ExecStart=-udevadm settle --timeout=60
 ExecStart=-udevadm trigger --type=subsystems --action=add --subsystem-match=module --sysname-match=block
-ExecStart=-udevadm trigger --type=devices --action=add --prioritized-subsystem=net --subsystem-nomatch=tty --subsystem-nomatch=block --subsystem-nomatch=input --subsystem-nomatch=graphics --subsystem-nomatch=drm
+ExecStart=-udevadm trigger --type=devices --action=add --prioritized-subsystem=net --subsystem-nomatch=lego --subsystem-nomatch=lego-port --subsystem-nomatch=lego-sensor --subsystem-nomatch=tacho-motor --subsystem-nomatch=dc-motor --subsystem-nomatch=servo-motor --subsystem-nomatch=leds --subsystem-nomatch=tty --subsystem-nomatch=block --subsystem-nomatch=input --subsystem-nomatch=graphics --subsystem-nomatch=drm --subsystem-nomatch=dma --subsystem-nomatch=genpd_provider --subsystem-nomatch=devlink --subsystem-nomatch=bdi
 
 [Install]
 WantedBy=multi-user.target
