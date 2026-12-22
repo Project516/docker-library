@@ -47,3 +47,6 @@ rm -f /boot/flash/*.bak
 
 # The local package repository is only for building.
 rm -rf /var/lib/ev3dev-local-repo /var/lib/apt/lists/*
+
+# See the ev3 layer. This layer's packages change /usr again.
+touch /etc/.updated /var/.updated

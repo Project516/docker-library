@@ -1,5 +1,7 @@
 [Unit]
 Description=Console runner for robot
+# The login session needs logind. Start the menu first.
+After=systemd-logind.service brickman.service
 
 [Service]
 Type=simple
@@ -10,6 +12,9 @@ StandardOutput=tty
 StandardError=journal
 TTYPath=/dev/%i
 PAMName=console-runner
+# Do not start a user service manager. It takes over a minute at boot, which
+# made the login session time out, and conrun-server only uses the system bus.
+Environment=XDG_SESSION_CLASS=background-light
 Nice=-10
 
 [Install]

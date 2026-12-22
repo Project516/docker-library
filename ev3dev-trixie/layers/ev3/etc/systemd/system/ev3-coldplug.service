@@ -1,0 +1,19 @@
+# The second half of systemd-udev-trigger.service. systemd's own command also
+# sends an event for every kernel module, bus, driver and spare text console,
+# which is over half of all events. The block module is the only one of them that
+# udev has a rule for and that nothing else sets up.
+#
+# The terminals must come before this: ev3-uart@.service opens the
+# /dev/tty_ev3-ports:in* links as soon as udev reaches a sensor port.
+[Unit]
+Description=Coldplug the devices that the menu does not need
+After=systemd-udev-trigger.service brickman.service
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=-udevadm trigger --type=subsystems --action=add --subsystem-match=module --sysname-match=block
+ExecStart=-udevadm trigger --type=devices --action=add --prioritized-subsystem=net --subsystem-nomatch=tty --subsystem-nomatch=block --subsystem-nomatch=input --subsystem-nomatch=graphics --subsystem-nomatch=drm
+
+[Install]
+WantedBy=multi-user.target
