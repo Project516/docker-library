@@ -14,6 +14,9 @@ apt-get install --yes --no-install-recommends \
     fortunes-min \
     gdbserver \
     git \
+    lua5.3 \
+    mosquitto \
+    mosquitto-clients \
     python3 \
     python3-bluez \
     python3-ev3dev2 \
@@ -21,14 +24,19 @@ apt-get install --yes --no-install-recommends \
     python3-gi \
     python3-paho-mqtt \
     python3-pyudev \
+    python3-rpyc \
     python3-serial \
     python3-setuptools \
     python3-smbus \
+    ruby \
     smbnetfs \
     sshfs \
     telnet \
     unzip \
     zip
+
+# Most people do not use MQTT, so it is off by default.
+systemctl disable mosquitto.service
 
 # flash-kernel is triggered by some of the package installs and results in
 # backup files being created in the boot partition.
