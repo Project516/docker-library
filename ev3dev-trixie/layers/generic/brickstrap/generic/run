@@ -42,5 +42,8 @@ systemctl disable mosquitto.service
 # backup files being created in the boot partition.
 rm -f /boot/flash/*.bak
 
+# This layer's packages can add fonts.
+/brickstrap/base/run.d/31-fontconfig.sh
+
 # The local package repository is only for building.
 rm -rf /var/lib/ev3dev-local-repo /var/lib/apt/lists/*

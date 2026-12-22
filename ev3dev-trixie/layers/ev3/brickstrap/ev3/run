@@ -83,5 +83,8 @@ cat >> /etc/fstab << EOF
 tmpfs           /run            tmpfs  nosuid,noexec,size=20M,nr_inodes=4096 0    0
 EOF
 
+# This layer's packages can add fonts.
+/brickstrap/base/run.d/31-fontconfig.sh
+
 # The local package repository is only for building.
 rm -rf /var/lib/ev3dev-local-repo /var/lib/apt/lists/*
