@@ -39,6 +39,20 @@ usermod -a -G ev3dev robot
 # built in, so the service can start without waiting for udev.
 systemctl enable ev3-usb@musb-hdrc.1.auto.service
 
+# Parts of systemd for hardware and features the EV3 does not have.
+mkdir -p /etc/systemd/system-generators
+for g in gpt-auto hibernate-resume run ssh system-update tpm2; do
+    ln -s /dev/null /etc/systemd/system-generators/systemd-$g-generator
+done
+systemctl mask dev-hugepages.mount sys-kernel-tracing.mount \
+    systemd-pstore.service systemd-hibernate-clear.service
+
+systemctl enable ev3-coldplug.service
+
+# brickman uses tty1. This getty waits for the network, and the network waits for
+# brickman.
+systemctl disable getty@tty1.service
+
 # zram swap as on stretch. Large installs need it on 64 MB.
 printf 'ALGO=lz4\nSIZE=96\n' > /etc/default/zramswap
 
@@ -88,3 +102,7 @@ EOF
 
 # The local package repository is only for building.
 rm -rf /var/lib/ev3dev-local-repo /var/lib/apt/lists/*
+
+# The caches are up to date. Without these files, the first boot builds the
+# library cache and the journal catalog again.
+touch /etc/.updated /var/.updated
