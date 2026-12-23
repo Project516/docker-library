@@ -2,5 +2,4 @@ deb http://deb.debian.org/debian trixie main contrib non-free non-free-firmware
 deb http://deb.debian.org/debian trixie-updates main contrib non-free non-free-firmware
 deb http://deb.debian.org/debian-security trixie-security main contrib non-free non-free-firmware
 
-# There is no ev3dev package repository for trixie yet.
-#deb http://archive.ev3dev.org/debian trixie main
+# The ev3dev packages are in sources.list.d/ev3dev-trixie.sources.
