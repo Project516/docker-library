@@ -33,6 +33,7 @@ apt-get install --yes --no-install-recommends -o Dpkg::Options::=--force-confold
     espeak-ng \
     ethtool \
     ev3dev-tools \
+    ev3dev-trixie-archive \
     evtest \
     fake-hwclock \
     fbcat \

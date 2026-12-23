@@ -22,13 +22,12 @@ sed -i -e 's|^LINUX_KERNEL_CMDLINE_DEFAULTS=.*|LINUX_KERNEL_CMDLINE_DEFAULTS="ro
 mkdir -p /brickstrap/_tar-only/etc/flash-kernel
 cp /etc/flash-kernel/db /brickstrap/_tar-only/etc/flash-kernel/db
 
-# The kernel package name carries its version, so match it.
 apt-get install --yes --no-install-recommends \
     ev3-config \
     ev3-systemd \
     firmware-ti-connectivity \
     flash-kernel \
-    '^linux-image-.*-ev3$' \
+    linux-image-ev3dev-ev3 \
     u-boot-tools \
     zram-tools
 
