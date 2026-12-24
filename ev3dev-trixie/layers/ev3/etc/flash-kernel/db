@@ -4,3 +4,10 @@ Boot-Script-Path: /boot/boot.scr
 DTB-Id: da850-lego-ev3.dtb
 U-Boot-Script-Name: bootscr.ev3dev
 Required-Packages: u-boot-tools
+
+Machine: LEGO MINDSTORMS EV3 + lms2012-compat
+Kernel-Flavors: ev3
+Boot-Script-Path: /boot/boot.scr
+DTB-Id: da850-lego-ev3-lms2012.dtb
+U-Boot-Script-Name: bootscr.ev3dev-lms2012
+Required-Packages: u-boot-tools
