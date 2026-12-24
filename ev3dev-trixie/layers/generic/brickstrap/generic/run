@@ -5,6 +5,9 @@ set -e
 export DEBIAN_FRONTEND=noninteractive
 export DEBCONF_NONINTERACTIVE_SEEN=true
 
+# Java crashes on a PC with several CPUs, see below.
+export CACERT_UPDATES=disabled
+
 apt-get update --yes
 apt-get install --yes --no-install-recommends \
     ascii \
@@ -48,6 +51,20 @@ apt-get install --yes --no-install-recommends \
     telnet \
     unzip \
     zip
+
+# Make the certificate store of Java like ca-certificates-java does, but without
+# Java. The names have to be the same, because that package updates the store on
+# the EV3.
+names=()
+for pem in /etc/ssl/certs/*.pem; do
+    case $(readlink "$pem") in /usr/share/ca-certificates/*) ;; *) continue ;; esac
+    cat "$pem" >> /tmp/certs.pem
+    names+=(-caname "debian:$(basename "$pem" | tr '[:upper:]' '[:lower:]')")
+done
+openssl pkcs12 -export -nokeys -jdktrust anyExtendedKeyUsage -certpbe NONE -nomac \
+    -passout pass:changeit -in /tmp/certs.pem "${names[@]}" -out /etc/ssl/certs/java/cacerts
+chmod 644 /etc/ssl/certs/java/cacerts
+rm -f /tmp/certs.pem /var/lib/ca-certificates-java/{fresh,pending}
 
 # As on stretch, this only runs when somebody wants it:
 #   sudo systemctl unmask openrobertalab && sudo systemctl start openrobertalab
