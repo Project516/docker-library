@@ -51,6 +51,7 @@ apt-get install --yes --no-install-recommends \
 
 # As on stretch, this only runs when somebody wants it:
 #   sudo systemctl unmask openrobertalab && sudo systemctl start openrobertalab
+systemctl disable openrobertalab.service
 systemctl mask openrobertalab.service
 
 # Most people do not use MQTT or NFS, so they are off by default.
