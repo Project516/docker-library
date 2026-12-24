@@ -9,6 +9,8 @@ export DEBCONF_NONINTERACTIVE_SEEN=true
 export CACERT_UPDATES=disabled
 
 apt-get update --yes
+# python3-legacy-*, python3-standard-* and python3-zombie-* are modules that Python
+# had on stretch and has removed since.
 apt-get install --yes --no-install-recommends \
     ascii \
     bzip2 \
@@ -34,6 +36,7 @@ apt-get install --yes --no-install-recommends \
     python3-evdev \
     python3-gattlib \
     python3-gi \
+    python3-legacy-cgi \
     python3-libpixyusb \
     python3-paho-mqtt \
     python3-pyudev \
@@ -42,6 +45,13 @@ apt-get install --yes --no-install-recommends \
     python3-setuptools \
     python3-six \
     python3-smbus \
+    python3-standard-asynchat \
+    python3-standard-imghdr \
+    python3-standard-pipes \
+    python3-standard-uu \
+    python3-standard-xdrlib \
+    python3-zombie-imp \
+    python3-zombie-telnetlib \
     rename \
     ruby \
     ruby-minitest \
