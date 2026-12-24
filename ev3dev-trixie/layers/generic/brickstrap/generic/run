@@ -5,37 +5,74 @@ set -e
 export DEBIAN_FRONTEND=noninteractive
 export DEBCONF_NONINTERACTIVE_SEEN=true
 
+# Java crashes on a PC with several CPUs, see below.
+export CACERT_UPDATES=disabled
+
 apt-get update --yes
 apt-get install --yes --no-install-recommends \
+    ascii \
     bzip2 \
     espeak-ng-espeak \
     ev3dev-trixie \
     fortune \
     fortunes-min \
     gdbserver \
+    gir1.2-ev3devkit-0.5 \
     git \
+    jri-21-ev3 \
+    libubootenv-tool \
     lua5.3 \
     mosquitto \
     mosquitto-clients \
+    nfs-common \
+    openrobertalab \
+    python-is-python3 \
     python3 \
     python3-bluez \
+    python3-dbus \
+    python3-debugpy \
     python3-evdev \
+    python3-gattlib \
     python3-gi \
+    python3-libpixyusb \
     python3-paho-mqtt \
     python3-pyudev \
     python3-rpyc \
     python3-serial \
     python3-setuptools \
+    python3-six \
     python3-smbus \
+    rename \
     ruby \
+    ruby-minitest \
+    ruby-test-unit \
     smbnetfs \
     sshfs \
     telnet \
     unzip \
     zip
 
-# Most people do not use MQTT, so it is off by default.
-systemctl disable mosquitto.service
+# Make the certificate store of Java like ca-certificates-java does, but without
+# Java. The names have to be the same, because that package updates the store on
+# the EV3.
+names=()
+for pem in /etc/ssl/certs/*.pem; do
+    case $(readlink "$pem") in /usr/share/ca-certificates/*) ;; *) continue ;; esac
+    cat "$pem" >> /tmp/certs.pem
+    names+=(-caname "debian:$(basename "$pem" | tr '[:upper:]' '[:lower:]')")
+done
+openssl pkcs12 -export -nokeys -jdktrust anyExtendedKeyUsage -certpbe NONE -nomac \
+    -passout pass:changeit -in /tmp/certs.pem "${names[@]}" -out /etc/ssl/certs/java/cacerts
+chmod 644 /etc/ssl/certs/java/cacerts
+rm -f /tmp/certs.pem /var/lib/ca-certificates-java/{fresh,pending}
+
+# As on stretch, this only runs when somebody wants it:
+#   sudo systemctl unmask openrobertalab && sudo systemctl start openrobertalab
+systemctl disable openrobertalab.service
+systemctl mask openrobertalab.service
+
+# Most people do not use MQTT or NFS, so they are off by default.
+systemctl disable mosquitto.service rpcbind.service rpcbind.socket nfs-client.target
 
 # flash-kernel is triggered by some of the package installs and results in
 # backup files being created in the boot partition.

@@ -22,6 +22,15 @@ sed -i -e 's|^LINUX_KERNEL_CMDLINE_DEFAULTS=.*|LINUX_KERNEL_CMDLINE_DEFAULTS="ro
 mkdir -p /brickstrap/_tar-only/etc/flash-kernel
 cp /etc/flash-kernel/db /brickstrap/_tar-only/etc/flash-kernel/db
 
+# The same boot script with the drivers of the LEGO firmware. u-boot itself sets
+# fdtfile, so this one replaces it. lms2012 needs it:
+#   sudo FK_MACHINE="LEGO MINDSTORMS EV3 + lms2012-compat" flash-kernel
+# This stays until FK_MACHINE="LEGO MINDSTORMS EV3" flash-kernel.
+sed -e 's/setenv fdtfile da850-lego-ev3.dtb/setenv fdtfile da850-lego-ev3-lms2012.dtb/' \
+    -e 's/^if test -z "${fdtfile}"; then$/if true; then/' \
+    /etc/flash-kernel/bootscript/bootscr.ev3dev \
+    > /etc/flash-kernel/bootscript/bootscr.ev3dev-lms2012
+
 apt-get install --yes --no-install-recommends \
     ev3-config \
     ev3-systemd \

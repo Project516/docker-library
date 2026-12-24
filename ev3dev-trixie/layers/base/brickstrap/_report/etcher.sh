@@ -10,7 +10,7 @@ cp -a /brickstrap/_etcher_metadata/. "$meta_dir"
 
 cat > "$meta_dir/manifest.json" << EOF
 {
-    "name": "ev3dev-bullseye",
+    "name": "ev3dev-trixie",
     "version": "$BRICKSTRAP_IMAGE_NAME",
     "url": "http://www.ev3dev.org",
     "supportUrl": "http://www.ev3dev.org/support"

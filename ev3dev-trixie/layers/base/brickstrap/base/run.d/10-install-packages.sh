@@ -16,7 +16,9 @@ apt-get update --yes
 apt-get install --yes --no-install-recommends -o Dpkg::Options::=--force-confold \
     alsa-utils \
     avahi-daemon \
+    bash-completion \
     beep \
+    bind9-host \
     bluez \
     brickd \
     brickman \
@@ -38,13 +40,15 @@ apt-get install --yes --no-install-recommends -o Dpkg::Options::=--force-confold
     fake-hwclock \
     fbcat \
     fbset \
+    fdisk \
     file \
     firmware-ath9k-htc \
     firmware-libertas \
     firmware-linux-free \
+    firmware-mediatek \
     firmware-misc-nonfree \
     firmware-realtek \
-    wireless-regdb \
+    firmware-zd1211 \
     flash-kernel \
     fontconfig \
     i2c-tools \
@@ -53,6 +57,7 @@ apt-get install --yes --no-install-recommends -o Dpkg::Options::=--force-confold
     iptables \
     iputils-ping \
     isc-dhcp-client \
+    keyutils \
     kmod \
     less \
     libnss-mdns \
@@ -78,16 +83,20 @@ apt-get install --yes --no-install-recommends -o Dpkg::Options::=--force-confold
     tree \
     usb-modeswitch \
     usbutils \
+    util-linux-extra \
     vim \
     vorbis-tools \
     wget \
+    whiptail \
+    wireless-regdb \
     wpasupplicant \
     xfonts-100dpi \
     xfonts-75dpi \
     xfonts-base \
     xfonts-efont-unicode \
     xfonts-efont-unicode-ib \
-    xfonts-unifont
+    xfonts-unifont \
+    xxd
 
 # work around https://github.com/ev3dev/brickstrap/issues/63
 chmod u+s /bin/ping
