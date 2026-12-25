@@ -72,9 +72,9 @@ systemctl mask serial-getty@ttyS2.service
 systemctl mask serial-getty@ttySU0.service
 systemctl mask serial-getty@ttySU1.service
 
-# Fix file permissions on private ssh host keys. (git does not preserve
-# permissions other than the executable bit)
-chmod 600 /etc/ssh/ssh_host_*_key
+# Installing openssh-server made host keys, which would be the same on every EV3.
+# sshd-keygen.service makes new ones when they are missing.
+rm /etc/ssh/ssh_host_*
 
 # set the default font (fonts-tom-thumb is installed as dependency of ev3-systemd)
 echo -e -n "\nFONT='Lat15-TomThumb4x6.psf.gz'" >> /etc/default/console-setup
