@@ -1,0 +1,14 @@
+# systemd's own unit, but after the menu. The original has to finish before
+# sysinit.target, and a drop-in cannot remove that order.
+[Unit]
+Description=Kernel Debug File System
+Documentation=https://docs.kernel.org/filesystems/debugfs.html
+DefaultDependencies=no
+ConditionPathExists=/sys/kernel/debug
+After=brickman.service
+
+[Mount]
+What=debugfs
+Where=/sys/kernel/debug
+Type=debugfs
+Options=nosuid,nodev,noexec

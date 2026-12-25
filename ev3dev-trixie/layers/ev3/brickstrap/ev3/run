@@ -49,11 +49,19 @@ systemctl enable ev3-usb@musb-hdrc.1.auto.service
 
 # Parts of systemd for hardware and features the EV3 does not have.
 mkdir -p /etc/systemd/system-generators
-for g in gpt-auto hibernate-resume run ssh system-update tpm2; do
+for g in getty gpt-auto hibernate-resume run ssh system-update tpm2; do
     ln -s /dev/null /etc/systemd/system-generators/systemd-$g-generator
 done
 systemctl mask dev-hugepages.mount sys-kernel-tracing.mount \
-    systemd-pstore.service systemd-hibernate-clear.service
+    systemd-pstore.service systemd-hibernate-clear.service \
+    systemd-udev-load-credentials.service
+
+# Each of these takes over half a second of the boot and does nothing here: drm is
+# built into the kernel, the kernel loads fuse when a program opens /dev/fuse,
+# message queues and /run/lock work without their own mounts, and
+# systemd-tmpfiles-setup-dev.service makes the same devices again.
+systemctl mask modprobe@drm.service sys-fs-fuse-connections.mount \
+    dev-mqueue.mount run-lock.mount systemd-tmpfiles-setup-dev-early.service
 
 systemctl enable ev3-coldplug.service
 
