@@ -1,0 +1,14 @@
+# systemd's own unit without the modprobe service that it requires. configfs is
+# built into the kernel, and ev3-usb@.service needs this mount.
+[Unit]
+Description=Kernel Configuration File System
+Documentation=https://docs.kernel.org/filesystems/configfs.html
+DefaultDependencies=no
+ConditionPathExists=/sys/kernel/config
+Before=sysinit.target
+
+[Mount]
+What=configfs
+Where=/sys/kernel/config
+Type=configfs
+Options=nosuid,nodev,noexec
