@@ -12,7 +12,7 @@ EOF
 
 
 apt-get update --yes
-# --force-confold keeps the connman main.conf from this layer.
+# --force-confold keeps the update-initramfs.conf from this layer.
 apt-get install --yes --no-install-recommends -o Dpkg::Options::=--force-confold \
     alsa-utils \
     avahi-daemon \
@@ -34,6 +34,9 @@ apt-get install --yes --no-install-recommends -o Dpkg::Options::=--force-confold
     e2fsprogs \
     espeak-ng \
     ethtool \
+    ev3dev-base-files \
+    ev3dev-bluez-config \
+    ev3dev-connman-config \
     ev3dev-tools \
     ev3dev-trixie-archive \
     evtest \
