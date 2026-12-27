@@ -7,10 +7,10 @@
 # /dev/tty_ev3-ports:in* links as soon as udev reaches a sensor port.
 #
 # Programs can use motors and ports only when they belong to the ev3dev group.
-# The first command does them all at once. The udev rules start three processes for
-# each device, and skip those that are done. Sensors come next, and wait for the
-# queue to empty, because the events of a new sensor go to the end of it. No udev
-# rule uses the last four subsystems.
+# The first command does them all at once. The udev rules start a program for each
+# device, except for LEGO devices that are done. Sensors come next, and wait for
+# the queue to empty, because the events of a new sensor go to the end of it. No
+# udev rule uses the last four subsystems.
 [Unit]
 Description=Coldplug the devices that the menu does not need
 After=systemd-udev-trigger.service brickman.service
