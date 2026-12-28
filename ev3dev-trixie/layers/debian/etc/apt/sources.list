@@ -1,0 +1,5 @@
+deb http://deb.debian.org/debian trixie main contrib non-free non-free-firmware
+deb http://deb.debian.org/debian trixie-updates main contrib non-free non-free-firmware
+deb http://deb.debian.org/debian-security trixie-security main contrib non-free non-free-firmware
+
+deb [signed-by=/usr/share/keyrings/ev3dev-archive-keyring.gpg] http://archive.ev3dev.org/debian trixie main

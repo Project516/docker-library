@@ -1,0 +1,76 @@
+#!/bin/bash
+
+set -e
+
+export DEBIAN_FRONTEND=noninteractive
+export DEBCONF_NONINTERACTIVE_SEEN=true
+
+apt-get update --yes
+# python3-legacy-*, python3-standard-* and python3-zombie-* are modules that Python
+# had on stretch and has removed since.
+apt-get install --yes --no-install-recommends \
+    ascii \
+    bzip2 \
+    espeak-ng-espeak \
+    ev3dev-media \
+    fortune \
+    fortunes-min \
+    gdbserver \
+    gir1.2-ev3devkit-0.5 \
+    git \
+    libubootenv-tool \
+    lua5.3 \
+    micropython \
+    micropython-lib \
+    mosquitto \
+    mosquitto-clients \
+    mpy-cross \
+    nfs-common \
+    python-is-python3 \
+    python3 \
+    python3-bluez \
+    python3-dbus \
+    python3-debugpy \
+    python3-ev3dev2 \
+    python3-evdev \
+    python3-gattlib \
+    python3-gi \
+    python3-legacy-cgi \
+    python3-paho-mqtt \
+    python3-pyudev \
+    python3-rpyc \
+    python3-serial \
+    python3-setuptools \
+    python3-six \
+    python3-smbus \
+    python3-standard-asynchat \
+    python3-standard-imghdr \
+    python3-standard-pipes \
+    python3-standard-uu \
+    python3-standard-xdrlib \
+    python3-zombie-imp \
+    python3-zombie-telnetlib \
+    rename \
+    ruby \
+    ruby-minitest \
+    ruby-test-unit \
+    smbnetfs \
+    sshfs \
+    telnet \
+    unzip \
+    zip
+
+# Most people do not use MQTT or NFS, so they are off by default.
+systemctl disable mosquitto.service rpcbind.service rpcbind.socket nfs-client.target
+
+# flash-kernel is triggered by some of the package installs and results in
+# backup files being created in the boot partition.
+rm -f /boot/flash/*.bak
+
+# This layer's packages can add fonts.
+/brickstrap/base/run.d/31-fontconfig.sh
+
+rm -rf /var/lib/apt/lists/*
+
+# See the ev3 layer. This layer's packages change /usr again.
+touch /etc/.updated /var/.updated
