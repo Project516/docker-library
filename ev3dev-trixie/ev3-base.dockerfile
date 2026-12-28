@@ -1,9 +1,10 @@
 # Minimal base image for ev3dev on LEGO MINDSTORMS EV3 hardware
 
 FROM --platform=linux/arm/v5 docker.io/library/debian:trixie
-COPY layers/debian/ /
-COPY layers/base/ /
-RUN chmod g-w,o-w /usr/local/bin /usr/local/sbin /usr/bin /usr/sbin /bin /sbin
+# Git does not store group permissions, so they depend on the umask of the computer that builds
+# the image. COPY would also give them to directories like / and /etc.
+COPY --chmod=go-w layers/debian/ /
+COPY --chmod=go-w layers/base/ /
 RUN /brickstrap/base/run
-COPY layers/ev3/ /
+COPY --chmod=go-w layers/ev3/ /
 RUN /brickstrap/ev3/run
