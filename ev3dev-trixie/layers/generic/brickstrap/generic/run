@@ -21,6 +21,7 @@ apt-get install --yes --no-install-recommends \
     libubootenv-tool \
     lua5.3 \
     micropython \
+    micropython-ev3dev2 \
     micropython-lib \
     mosquitto \
     mosquitto-clients \
