@@ -1,0 +1,27 @@
+Machine: LEGO MINDSTORMS EV3 + lms2012-compat
+Kernel-Flavors: ev3
+Method: generic
+Boot-Script-Path: /boot/boot.scr
+DTB-Id: da850-lego-ev3-lms2012.dtb
+U-Boot-Script-Name: bootscr.ev3dev-lms2012
+Required-Packages: u-boot-tools
+Android-Boot-Device:
+Boot-DTB-Path:
+Boot-DTB-Path-Version:
+Boot-Device:
+Boot-Initrd-Path:
+Boot-Initrd-Path-Version:
+Boot-Kernel-Path:
+Boot-Kernel-Path-Version:
+Boot-Multi-Path:
+DTB-Append:
+DTB-Append-From:
+Machine-Id:
+Mtd-Initrd:
+Mtd-Kernel:
+U-Boot-Initrd-Address:
+U-Boot-Kernel-Address:
+U-Boot-Kernel-Entry-Point:
+U-Boot-Multi-Address:
+U-Boot-Script-Address:
+

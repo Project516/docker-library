@@ -7,9 +7,11 @@ trixie.
 There is 1 hardware platform:
 * `ev3`: LEGO MINDSTORMS EV3
 
-There are 2 package variants:
+There are 3 package variants:
 * `base`: minimal install
 * `generic`: contains many scripting languages (used for official image release)
+* `extras`: also has Java, Open Roberta Lab, Pixy and the drivers for the LEGO
+    firmware (lms2012), as ev3dev-stretch did
 
 Each variant is composed of "layers" defined in the `layers` directory. Each
 "layer" there generally produces two docker "layers".

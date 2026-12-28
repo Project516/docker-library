@@ -1,0 +1,78 @@
+#!/bin/bash
+
+set -e
+
+export DEBIAN_FRONTEND=noninteractive
+export DEBCONF_NONINTERACTIVE_SEEN=true
+
+# Java crashes on a PC with several CPUs, see below.
+export CACERT_UPDATES=disabled
+
+repo=/var/lib/ev3dev-local-repo
+echo "deb [trusted=yes] file:$repo ./" > /etc/apt/sources.list.d/local-repo.list
+apt-get update --yes
+
+# Take our version of the packages that both have, if it is newer.
+apt-get upgrade --yes
+
+# ev3dev's kernel does not have the drivers of the LEGO firmware. Its metapackage
+# can count as newer than ours, so ask for our version.
+upstream_kernels=$(dpkg-query -W -f '${Package}\n' 'linux-image-[0-9]*')
+kernel_version=$(awk -v RS= '/^Package: linux-image-ev3dev-ev3\n/' "$repo/Packages" | sed -n 's/^Version: //p')
+apt-get install --yes --no-install-recommends --allow-downgrades \
+    ev3dev-trixie \
+    jri-21-ev3 \
+    "linux-image-ev3dev-ev3=$kernel_version" \
+    openrobertalab \
+    python3-libpixyusb
+kernel=$(dpkg-query -W -f '${Depends}' linux-image-ev3dev-ev3 | sed 's/ .*//')
+for k in $upstream_kernels; do
+    [ "$k" = "$kernel" ] || apt-get purge --yes "$k"
+done
+
+# The same boot script with the drivers of the LEGO firmware. u-boot itself sets
+# fdtfile, so this one replaces it. lms2012 needs it:
+#   sudo FK_MACHINE="LEGO MINDSTORMS EV3 + lms2012-compat" flash-kernel
+# This stays until FK_MACHINE="LEGO MINDSTORMS EV3" flash-kernel.
+bootscript=/etc/flash-kernel/bootscript/bootscr.ev3dev
+sed -e 's/setenv fdtfile da850-lego-ev3.dtb/setenv fdtfile da850-lego-ev3-lms2012.dtb/' \
+    -e 's/^if test -z "${fdtfile}"; then$/if true; then/' \
+    $bootscript > $bootscript-lms2012
+grep -q 'da850-lego-ev3-lms2012.dtb' $bootscript-lms2012
+grep -q '^if true; then$' $bootscript-lms2012
+
+# The keys of the ev3 layer are the same on every EV3. sshd-keygen.service makes
+# new ones when they are missing.
+rm /etc/ssh/ssh_host_*
+
+# Make the certificate store of Java like ca-certificates-java does, but without
+# Java. The names have to be the same, because that package updates the store on
+# the EV3.
+names=()
+for pem in /etc/ssl/certs/*.pem; do
+    case $(readlink "$pem") in /usr/share/ca-certificates/*) ;; *) continue ;; esac
+    cat "$pem" >> /tmp/certs.pem
+    names+=(-caname "debian:$(basename "$pem" | tr '[:upper:]' '[:lower:]')")
+done
+openssl pkcs12 -export -nokeys -jdktrust anyExtendedKeyUsage -certpbe NONE -nomac \
+    -passout pass:changeit -in /tmp/certs.pem "${names[@]}" -out /etc/ssl/certs/java/cacerts
+chmod 644 /etc/ssl/certs/java/cacerts
+rm -f /tmp/certs.pem /var/lib/ca-certificates-java/{fresh,pending}
+
+# As on stretch, this only runs when somebody wants it:
+#   sudo systemctl unmask openrobertalab && sudo systemctl start openrobertalab
+systemctl disable openrobertalab.service
+systemctl mask openrobertalab.service
+
+# flash-kernel leaves backup files, also in the folder of the kernel that is gone.
+rm -f /boot/*.bak /boot/dtbs/*/*.bak /boot/flash/*.bak
+rmdir --ignore-fail-on-non-empty /boot/dtbs/*
+
+# This layer's packages can add fonts.
+/brickstrap/base/run.d/31-fontconfig.sh
+
+# The local package repository is only for building.
+rm -rf /etc/apt/sources.list.d/local-repo.list $repo /var/lib/apt/lists/*
+
+# See the ev3 layer. This layer's packages change /usr again.
+touch /etc/.updated /var/.updated
