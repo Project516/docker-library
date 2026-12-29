@@ -15,6 +15,3 @@ grep -q '^robot:\$6\$' /etc/shadow
 # ev3dev-adduser-config gives new users most groups. These are only for robot. The
 # ev3 layer adds ev3dev, which ev3-systemd creates.
 usermod -a -G sudo,adm,netdev robot
-
-# automatically start console-runner on boot
-systemctl enable console-runner@tty5.service

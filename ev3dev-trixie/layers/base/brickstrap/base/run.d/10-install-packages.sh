@@ -26,7 +26,6 @@ apt-get install --yes --no-install-recommends \
     bsdextrautils \
     ca-certificates \
     connman \
-    console-runner \
     console-setup \
     conspy \
     curl \
