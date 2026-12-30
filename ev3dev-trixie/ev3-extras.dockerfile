@@ -5,7 +5,7 @@
 
 FROM --platform=linux/arm/v5 ev3dev/ev3dev-trixie-ev3-generic
 COPY repo/ /var/lib/ev3dev-local-repo/
-COPY layers/extras/ /
+COPY --chmod=go-w layers/extras/ /
 RUN /brickstrap/extras/run
 # The ENV of the generic image would hide an ARG with the same name.
 ARG IMAGE_NAME=unknown-ev3dev-trixie-ev3-extras
