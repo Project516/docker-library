@@ -21,11 +21,14 @@ apt-get install --yes --no-install-recommends \
     libubootenv-tool \
     lua5.3 \
     micropython \
+    micropython-ev3dev2 \
     micropython-lib \
     mosquitto \
     mosquitto-clients \
     mpy-cross \
     nfs-common \
+    pybricks-micropython \
+    pybricks-micropython-lib \
     python-is-python3 \
     python3 \
     python3-bluez \

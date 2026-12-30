@@ -77,6 +77,15 @@ done
 sed -i 's/^#cpufreq=375$/cpufreq=375/' /boot/flash/uEnv.txt
 grep -q '^cpufreq=375$' /boot/flash/uEnv.txt
 
+# These device trees do not exist anymore. The Adafruit screen is an overlay now.
+# The boot script does not use fk_kvers.
+sed -i -e '/lms2012-compat/,/^$/d' -e '/^# force kernel version$/,/^$/d' \
+    -e 's/^#fdtfile=da850-lego-ev3-adafruit18.dtb$/#fdt_overlays=da850-lego-ev3-adafruit18\n# uncomment this line, too, if the picture is upside down\n#display_rotation=90/' \
+    /boot/flash/uEnv.txt
+grep -q '^#fdt_overlays=da850-lego-ev3-adafruit18$' /boot/flash/uEnv.txt
+grep -q '^#display_rotation=90$' /boot/flash/uEnv.txt
+if grep 'fdtfile\|fk_kvers' /boot/flash/uEnv.txt; then exit 1; fi
+
 # add entry to fstab to work around systemd complaint about not enough free
 # space in /run/system.
 

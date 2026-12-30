@@ -26,7 +26,6 @@ apt-get install --yes --no-install-recommends \
     bsdextrautils \
     ca-certificates \
     connman \
-    console-runner \
     console-setup \
     conspy \
     curl \
@@ -101,3 +100,6 @@ apt-get install --yes --no-install-recommends \
     xfonts-efont-unicode-ib \
     xfonts-unifont \
     xxd
+
+# The locales package ignores the default from above.
+update-locale LANG=en_US.UTF-8
